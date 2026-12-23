@@ -2,7 +2,7 @@
 
 from menu import clean_name, find_dish
 
-GREETING = "Hello from the starter."
+GREETING = "Hello! I am Canteen Bot"
 
 
 def greet(_question=""):
