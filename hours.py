@@ -5,7 +5,7 @@ CLOSES = 17    # 5 pm
 
 
 def is_open(hour):
-    return OPENS < hour < CLOSES
+    return OPENS <= hour < CLOSES
 
 
 def answer(question):
