@@ -1,0 +1,136 @@
+{
+  "code": "m2-hunt",
+  "title": "Mission 2: Read code like a pro",
+  "where": "In the project, you join code your team wrote. Reading it well is the real skill.",
+  "watch": [
+    "hours.py"
+  ],
+  "next": "Go back to the portal. Your checks are running.",
+  "line": {
+    "call": "hours:answer",
+    "customers": []
+  },
+  "steps": [
+    {
+      "id": "hunt-load",
+      "kind": "hunt",
+      "title": "Find where the menu is loaded",
+      "body": "Good engineers do not read a program from top to bottom. They hunt. Open <code>menu.py</code> and look for where <code>menu.json</code> gets opened.",
+      "prompt": "Which function loads the menu?",
+      "accept": [
+        "load_menu"
+      ],
+      "file": "menu.py",
+      "at": 1,
+      "retry": "Not that one. Look for the function that has path as its input."
+    },
+    {
+      "id": "hunt-count",
+      "kind": "hunt",
+      "title": "Count the dishes",
+      "body": "Open <code>menu.json</code>. The whole menu sits between square brackets <code>[ ]</code>, and each dish is one line between curly brackets <code>{ }</code>.",
+      "prompt": "How many dishes are in menu.json?",
+      "accept": [
+        "11"
+      ],
+      "file": "menu.json",
+      "at": 1,
+      "retry": "Count again. Count the lines that start with a curly bracket {."
+    },
+    {
+      "id": "hunt-reply",
+      "kind": "hunt",
+      "title": "Find what decides the reply",
+      "body": "A customer asks for a dish. Open <code>bot.py</code> and find what decides the reply.",
+      "prompt": "Which function builds the reply?",
+      "accept": [
+        "answer"
+      ],
+      "file": "bot.py",
+      "at": 1,
+      "retry": "Look for the function that returns text about a dish."
+    },
+    {
+      "id": "predict-nine",
+      "kind": "predict",
+      "title": "Predict first",
+      "body": "There is a new file, <code>hours.py</code>. The canteen opens at 9 am and closes at 5 pm. The code uses the 24-hour clock, so 9 means 9 am and 17 means 5 pm. Read <code>is_open</code>. What will it say at exactly 9 am?",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": "False",
+      "run": "from hours import is_open; print(is_open(9))",
+      "explain": "Read the check slowly. Is 9 less than 9?"
+    },
+    {
+      "id": "line-up",
+      "kind": "talk",
+      "title": "Let the customers in",
+      "body": "Five students want to know if the canteen is open. Each one types an hour, on the 24-hour clock. Watch who gets the wrong answer."
+    },
+    {
+      "id": "fix-bug",
+      "kind": "write",
+      "title": "Fix the bug",
+      "body": "<b>The problem.</b> Asha comes at 9 am, the moment the canteen opens, and the bot tells her it is closed.<br><b>Your task.</b> Find the mistake in <code>is_open</code> in <code>hours.py</code>, fix it, and save. The table shows what <code>is_open</code> gives now for a few hours, and what it should give.",
+      "file": "hours.py",
+      "at": 8,
+      "goal": 5,
+      "hints": [
+        "Which student is unhappy? What hour did they ask about?",
+        "Look at line 8. Should the canteen count as open at exactly 9 am?",
+        "Nearly there: line 8 should read  return OPENS ____ hour < CLOSES . Put the sign for less than or equal to in the blank."
+      ],
+      "well_done": "One small character, one big difference. Bugs are often that small.",
+      "examples": {
+        "call": "hours:is_open",
+        "cases": [
+          {
+            "args": [
+              9
+            ],
+            "want": true
+          },
+          {
+            "args": [
+              12
+            ],
+            "want": true
+          },
+          {
+            "args": [
+              17
+            ],
+            "want": false
+          },
+          {
+            "args": [
+              8
+            ],
+            "want": false
+          }
+        ]
+      },
+      "answer": {
+        "code": "def is_open(hour):\n    return OPENS <= hour < CLOSES",
+        "why": "< means less than, so 9 < 9 is False, and the bot said closed at exactly 9 am. <= means less than or equal to, so 9 <= 9 is True. The closing side stays <, because at 17 (5 pm) the canteen is already closed."
+      }
+    },
+    {
+      "id": "commit",
+      "kind": "git",
+      "git": "committed",
+      "title": "Save your work in Git",
+      "body": "You know this now. Add your work, and commit it with a short note saying what you fixed.",
+      "cmd": "git add .\ngit commit -m \"Fix opening time\""
+    },
+    {
+      "id": "push",
+      "kind": "git",
+      "git": "pushed",
+      "title": "Send it to GitHub",
+      "cmd": "git push"
+    }
+  ]
+}

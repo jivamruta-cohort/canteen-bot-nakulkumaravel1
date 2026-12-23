@@ -1,0 +1,7 @@
+[
+  {"name": "Asha", "ask": "9", "wanted": "Open: the canteen opens at 9 am", "want": {"must": ["Open"]}},
+  {"name": "Ravi", "ask": "12", "wanted": "Open (12 is noon)", "want": {"must": ["Open"]}},
+  {"name": "Nisha", "ask": "16", "wanted": "Open (16 is 4 pm)", "want": {"must": ["Open"]}},
+  {"name": "Farhan", "ask": "17", "wanted": "Closed: it closes at 5 pm (17)", "want": {"must": ["Closed"]}},
+  {"name": "Divya", "ask": "8", "wanted": "Closed (8 am is before opening)", "want": {"must": ["Closed"]}}
+]
